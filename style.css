@@ -13,7 +13,8 @@ body {
     border-radius: 10px;
     box-shadow: 2px 2px 3px gray;
     border: 2px solid lightgray;
-    padding: 20px
+    padding: 20px;
+    transition: transform .3s ease;
 }
 .hostel-card h3 {
     color: rgb(38, 0, 255);
@@ -55,5 +56,9 @@ nav a:hover {
 }
 .hostel-card:hover {
     transform: translateY(-5px);
-    transition: .3s;
+}.hostel-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
 }
