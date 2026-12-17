@@ -48,4 +48,50 @@
         <p>© JMartin Compilations 2026</p>
     </footer>
 </body>
+    <script>
+        let hostelName = "MITCHEL";
+        let price = 300000;
+        const hostelLocation = "Makerere";
+        let isAvailable = false;
+        let rating = 4.5;
+        let quatity = 4;
+
+        let totalprice = price + quatity;
+        console.log(totalprice);
+        console.log(typeof hostelName);
+        console.log(typeof price);
+        console.log(typeof hostelLocation);
+        console.log(typeof rating);
+        console.log(typeof isAvailable);
+
+        let isVaccant = true;
+        let isCheap = true;
+        let locationSuitable = false;
+
+        let canBook = isAvailable && isCheap || locationSuitable;
+        console.log(canBook);
+
+        let prices = 30000;
+
+        if(prices <= 25000){
+            console.log("Affordable");
+        }
+        else {
+            console.log("Too expensive");
+        }
+        for(let i =0; i <= 4; i++){
+            console.log("Hello Joram");
+        }
+        let hostels =["MITCHEL", "NSIBIRWA", "NANA", "WAVAH"];
+
+        for(let i =0; i < hostels.length; i++){
+            console.log(hostels[i]);
+        }
+        let names;
+        function greet(name) {
+            console.log("Welcome " + name);
+        }
+
+        greet(Joram);
+    </script>
 </html>
