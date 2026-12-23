@@ -24,7 +24,8 @@
                     <h3>MITCHEL</h3>
                     <p>Pool road, Makerere</p>
                     <p>300,000Ugx</p>
-                    <p class="available">Available</p>
+                    <p class="available" id="availabless" >Available</p>
+                    <button id="button" >Book Hostel</button>
                 </div>
                 <div class="hostel-card">
                     <img src="images/host1.jpg" alt="">
@@ -45,11 +46,16 @@
         </section>
     </main>
     <input type="text" id="input" placeholder="Enter ur name" >
-    <button id="button">SUBMIT</button>
+    <button>SUBMIT</button>
     <p id="result"></p>
     <footer>
         <p>© JMartin Compilations 2026</p>
     </footer>
+    <p class="callme">JMART1</p>
+    <p class="callme">JMART5</p>
+    <p class="callme">JMART4</p>
+    <p class="callme">JMART3</p>
+    <p class="callme">JMART2</p>
 </body>
     <script>
         let hostelName = "MITCHEL";
@@ -127,18 +133,18 @@
       let button = document.getElementById("button");
       let result = document.getElementById("result");
       button.style.backgroundColor = "red";
-      button.addEventListener("click", function() {
-        title.textContent = "BRENNY";
-        title.style.color = "red";
+//    <!--   button.addEventListener("click", function() {
+//         title.textContent = "BRENNY";
+//         title.style.color = "red"; -->
       //  result.textContent = input.value;
-        if(input.value.trim() === "") {
-            result.textContent = "Please enter a hostel name";
-        }
-        else {
-            result.textContent = input.value;
-        }
-      //  alert("You have changed the heading");
-    });
+    //     if(userInput.value.trim() === "") {
+    //         result.textContent = "Please enter a hostel name";
+    //     }
+    //     else {
+    //         result.textContent = input.value;
+    //     }
+    //   //  alert("You have changed the heading");
+    // });
     console.log(userInput.value);
     hostels.forEach( function(hostels){
         console.log(hostels)
@@ -181,6 +187,30 @@
     landing.appendChild(news);
 
   //  landing.remove(); this removes an element from the page
+
+ //   let button = document.getElementById("button");
+    let availabless = document.getElementById("availabless");
+
+    button.addEventListener("click", function(){
+       let joram = availabless.classList.toggle("booked");
+        
+       if(joram === true){
+        availabless.textContent = "Booked";
+        button.textContent = "Cancel booking"
+       }
+       else {
+        availabless.textContent = "Available";
+        button.textContent = "Book hostel"
+       }
+    });
+
+    let call = document.querySelectorAll(".callme");
+
+    call.forEach(function(call){
+        console.log(call);
+        call.style.color = "red";
+        call.classList.toggle("booked");
+    })
 
 
 

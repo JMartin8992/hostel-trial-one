@@ -102,3 +102,11 @@ footer {
         grid-column: span 2;
     }
 }
+
+
+
+
+.hostel-card p.available.booked {
+    color: red;
+    background-color: lightpink;
+}
