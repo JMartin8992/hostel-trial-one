@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <h1>JMartin Finder</h1>
+        <h1 id="heading">JMartin Finder</h1>
     </header>
     <nav>
         <a href="#">Home</a>
@@ -16,7 +16,7 @@
         <a href="#">Hostels</a>
     </nav>
     <main>
-        <section class="landing-page">
+        <section id="landing" class="landing-page">
             <h2>Available Hostels</h2>
             <div class="hostel-grid">
                 <div class="hostel-card">
@@ -44,6 +44,9 @@
             </div>
         </section>
     </main>
+    <input type="text" id="input" placeholder="Enter ur name" >
+    <button id="button">SUBMIT</button>
+    <p id="result"></p>
     <footer>
         <p>© JMartin Compilations 2026</p>
     </footer>
@@ -87,11 +90,181 @@
         for(let i =0; i < hostels.length; i++){
             console.log(hostels[i]);
         }
-        let names;
-        function greet(name) {
-            console.log("Welcome " + name);
+ //       let names ;
+        function calculateArea(length ,width){
+            return length * width;
         }
+        let Area = calculateArea(10, 5);
 
-        greet(Joram);
+        console.log(Area)
+        function greeting(name){
+            console.log("Welcome, " + name);
+        }
+        greeting("Brenny");
+
+        const hostel = {
+            name: "Mitchel",
+            price: 30000,
+            isAvailable: true,
+            locations: "Kikoni",
+
+            displayinfo: function(){
+                console.log("Hello " + this.name);
+            }
+        };
+        hostel.displayinfo();
+        hostel.rooms = 20; /// adds a new property
+        delete hostel.isAvailable /// deletes a property
+        console.log(hostel.name);
+
+        let title = document.getElementById("heading");
+        console.log(title);
+        title.textContent = "Welcome to JMarts"
+        title.style.color = "green";
+     //   title.style.background = "red"
+      //  title.style.fontSize = "20px"
+      let userInput = document.getElementById("input");
+      let button = document.getElementById("button");
+      let result = document.getElementById("result");
+      button.style.backgroundColor = "red";
+      button.addEventListener("click", function() {
+        title.textContent = "BRENNY";
+        title.style.color = "red";
+      //  result.textContent = input.value;
+        if(input.value.trim() === "") {
+            result.textContent = "Please enter a hostel name";
+        }
+        else {
+            result.textContent = input.value;
+        }
+      //  alert("You have changed the heading");
+    });
+    console.log(userInput.value);
+    hostels.forEach( function(hostels){
+        console.log(hostels)
+    })
+    const results = hostels.find(function(hostels){
+        return hostels === "NANA";
+    })
+    console.log(results);
+    const availables = hostels.filter(function(hostels){
+        return hostels !== "NANA";
+    })
+    console.log(availables);
+
+    const pricess = [200000, 300000, 400000, 500000];
+
+    const affordable = pricess.filter(function(pricess){
+        return pricess <= 300000;
+    });
+    console.log(affordable);
+
+    const numbers = [2,4,5];
+
+    const newNumbers = numbers.map(function(numbers){
+        return numbers + 5;
+    });
+    console.log(newNumbers);
+
+    let newHostel = document.createElement("p");
+
+    newHostel.textContent = "Mitchel Hall";
+
+    document.body.appendChild(newHostel);
+
+    let landing = document.getElementById("landing");
+
+    let news = document.createElement("p");
+
+    news.textContent = "NEW ME";
+
+    landing.appendChild(news);
+
+  //  landing.remove(); this removes an element from the page
+
+
+
+
+
     </script>
 </html>
+
+<!-- Because div, section, main, and form are all block-level elements, they share the exact same centering rules in CSS. I would choose Flexbox for general page layouts and CSS Grid for quick dead-center placement, while saving auto margins for simple horizontal centering.
+Here are the four most reliable ways to center them depending on your layout needs:
+
+1. Flexbox (Best for general layouts & forms)
+
+Apply these properties to the parent container (like body or a wrapper div) to center its child both horizontally and vertically.
+
+=====================================
+css
+.parent-container {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  min-height: 100vh;       /* Gives the parent full-screen height so vertical centering works */
+}==================================
+
+• Best for: Centering a login form on a page or aligning multiple items inside a section.
+• Caveat: The parent must have a defined height (like min-height: 100vh) for vertical centering to have a visible effect. Using min-height instead of height ensures tall content won't get cut off on small screens.
+
+
+2. CSS Grid (Fastest two-line solution)
+
+CSS Grid offers the shortest syntax for centering an element on both axes at once. Apply this to the parent container
+
+===================================
+css
+.parent-container {
+  display: grid;
+  place-items: center; /* Shorthand for align-items and justify-items */
+  min-height: 100vh;
+}
+=======================================
+
+• Best for: Quickly centering a single div, main, or card inside a container.
+• Caveat: Like Flexbox, vertical centering only works if the parent container is taller than the child element
+
+
+3. Auto Margins (Best for horizontal centering only)
+
+If you just want to center a main container or section horizontally down the middle of a webpage without changing how its siblings behave, apply this directly to the element itself:
+
+======================================
+css
+main {
+  width: 90%;          /* Or any width smaller than the parent */
+  max-width: 1200px;   /* Prevents the element from getting too wide on large screens */
+  margin-inline: auto; /* Modern shorthand for margin-left: auto; margin-right: auto; */
+}
+====================================
+
+• Best for: Standard page containers, articles, and hero sections that stack vertically down a page.
+• Caveat: Block elements naturally take up 100% of the available width. You must give the element a width or max-width smaller than its parent, otherwise margin: auto will have no extra space to distribute
+
+
+
+4. Absolute Positioning (Best for overlays & modals)
+
+If you need to center a popup div or form on top of other content without affecting the rest of the page flow, use absolute positioning
+
+=======================================
+css
+.parent-container {
+  position: relative;
+}
+
+.modal-form {
+  position: absolute;
+  inset: 0;            /* Stretches boundaries to all four edges of the parent */
+  margin: auto;        /* Centers the element within those boundaries */
+  width: fit-content;  /* Shrinks box to fit content */
+  height: fit-content;
+}
+  
+======================================
+
+
+(Note: You can also use top: 50%; left: 50%; transform: translate(-50%, -50%); on the child, which is the classic alternative.)
+
+ -->
