@@ -150,7 +150,33 @@
         console.log(call);
         call.style.color = "red";
         call.classList.toggle("booked");
+
+    });
+
+    let hostelss = document.querySelectorAll(".hostel-card");
+    let showBtn = document.getElementById("show-btn");
+    let showAll = document.getElementById("showAll");
+    
+    showBtn.addEventListener("click", function(){
+
+        hostelss.forEach(function(hostelss){
+            if(hostelss.querySelector(".available")) {
+                hostelss.style.display = "block";
+            }
+            else {
+                hostelss.style.display = "none";
+            }
+        });
     })
+
+    showAll.addEventListener("click", function(){
+
+        hostelss.forEach(function(hostel){
+            hostel.style.display = "block";
+        });
+
+});
+
 
 
 
