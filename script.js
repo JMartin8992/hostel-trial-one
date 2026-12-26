@@ -119,11 +119,11 @@ button.addEventListener("click", function(){
     button.textContent = "Book hostel"
    }
 });
-let call = document.querySelectorAll(".callme");
-call.forEach(function(call){
-    console.log(call);
-    call.style.color = "red";
-    call.classList.toggle("booked");
+let callElements = document.querySelectorAll(".callme");
+callElements.forEach(function(elements){
+    console.log(elements);
+    elements.style.color = "red";
+    elements.classList.toggle("booked");
 });
 let hostelss = document.querySelectorAll(".hostel-card");
 let showBtn = document.getElementById("show-btn");
@@ -148,20 +148,6 @@ showAll.addEventListener("click", function(){
 
 let searchInput = document.getElementById("searchHostel");
 let searchBtn = document.getElementById("searchBtn");
-
-searchBtn.addEventListener("click", function(){
-    let hostelCard = document.querySelectorAll(".hostel-card");
-    let searchTerm = searchInput.value.toLowerCase();
-    hostelss.forEach(function(hostelCard){
-        let hostelName = hostelCard.querySelector("h3").textContent.toLowerCase();
-        if(hostelName.includes(searchTerm)){
-            hostelCard.style.display = "block";
-        }
-        else {
-            hostelCard.style.display = "none";
-        }
-    });
-});
 
 searchInput.addEventListener("input", function(){
     let searchTerm = searchInput.value.toLowerCase();
