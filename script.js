@@ -4,25 +4,24 @@ const hostelLocation = "Makerere";
 let isAvailable = false;
 let rating = 4.5;
 let quatity = 4;
-let totalprice = price + quatity;
+let totalprice = price * quatity;
 console.log(totalprice);
 console.log(typeof hostelName);
 console.log(typeof price);
 console.log(typeof hostelLocation);
 console.log(typeof rating);
 console.log(typeof isAvailable);
-let isVaccant = true;
 let isCheap = true;
 let locationSuitable = false;
-let canBook = isAvailable && isCheap || locationSuitable;
+let canBook = isAvailable && (isCheap || locationSuitable);
 console.log(canBook);
-let prices = 30000;
-if(prices <= 25000){
-    console.log("Affordable");
-}
-else {
-    console.log("Too expensive");
-}
+// let prices = 30000;
+// if(prices <= 25000){
+//     console.log("Affordable");
+// }
+// else {
+//     console.log("Too expensive");
+// }
 for(let i =0; i <= 4; i++){
     console.log("Hello Joram");
 }
@@ -31,11 +30,12 @@ for(let i =0; i < hostels.length; i++){
     console.log(hostels[i]);
 }
  // let names ;
-function calculateArea(length ,width){
+function calculateArea(length, width) {
     return length * width;
 }
-let Area = calculateArea(10, 5);
-console.log(Area)
+
+let area = calculateArea(10, 5);
+console.log(area);
 function greeting(name){
     console.log("Welcome, " + name);
 }
@@ -59,111 +59,117 @@ title.textContent = "Welcome to JMarts"
 title.style.color = "green";
 //  title.style.background = "red"
   title.style.fontSize = "20px"
-let userInput = document.getElementById("input");
-let button = document.getElementById("button");
-let result = document.getElementById("result");
-button.style.backgroundColor = "red";
-//    <!--   button.addEventListener("click", function() {
-//         title.textContent = "BRENNY";
-//         title.style.color = "red"; -->
-  //  result.textContent = input.value;
-//     if(userInput.value.trim() === "") {
-//         result.textContent = "Please enter a hostel name";
-//     }
-//     else {
-//         result.textContent = input.value;
-//     }
-//   //  alert("You have changed the heading");
-// });
+
+
+const userInput = document.getElementById("input");
+const bookingButton = document.getElementById("button");
+const resultElement = document.getElementById("result");
+
+bookingButton.style.backgroundColor = "red";
+
 console.log(userInput.value);
-hostels.forEach( function(hostels){
-    console.log(hostels)
-})
-const results = hostels.find(function(hostels){
-    return hostels === "NANA";
-})
-console.log(results);
-const availables = hostels.filter(function(hostels){
-    return hostels !== "NANA";
-})
-console.log(availables);
-const pricess = [200000, 300000, 400000, 500000];
-const affordable = pricess.filter(function(pricess){
-    return pricess <= 300000;
+
+hostels.forEach(function(hostel) {
+    console.log(hostel);
+});
+
+const foundHostel = hostels.find(function(hostel) {
+    return hostel === "NANA";
+});
+
+console.log(foundHostel);
+
+const hostelsWithoutNana = hostels.filter(function(hostel) {
+    return hostel !== "NANA";
+});
+console.log(hostelsWithoutNana);
+
+const prices = [200000, 300000, 400000, 500000];
+
+const affordable = prices.filter(function(price) {
+    return price <= 300000;
 });
 console.log(affordable);
-const numbers = [2,4,5];
-const newNumbers = numbers.map(function(numbers){
-    return numbers + 5;
+
+const numbers = [2, 4, 5];
+
+const newNumbers = numbers.map(function(number) {
+    return number + 5;
 });
 console.log(newNumbers);
-let newHostel = document.createElement("p");
+
+const newHostel = document.createElement("p");
 newHostel.textContent = "Mitchel Hall";
 document.body.appendChild(newHostel);
-let landing = document.getElementById("landing");
-let news = document.createElement("p");
+
+const landing = document.getElementById("landing");
+
+const news = document.createElement("p");
 news.textContent = "NEW ME";
 landing.appendChild(news);
- // landing.remove(); this removes an element from the page
-//   let button = document.getElementById("button");
-let availabless = document.getElementById("availabless");
-button.addEventListener("click", function(){
-   let joram = availabless.classList.toggle("booked");
-    
-   if(joram === true){
-    availabless.textContent = "Booked";
-    button.textContent = "Cancel booking"
-   }
-   else {
-    availabless.textContent = "Available";
-    button.textContent = "Book hostel"
-   }
-});
-let callElements = document.querySelectorAll(".callme");
-callElements.forEach(function(elements){
-    console.log(elements);
-    elements.style.color = "red";
-    elements.classList.toggle("booked");
-});
-let hostelss = document.querySelectorAll(".hostel-card");
-let showBtn = document.getElementById("show-btn");
-let showAll = document.getElementById("showAll");
 
-showBtn.addEventListener("click", function(){
-    hostelss.forEach(function(hostelss){
-        if(hostelss.querySelector(".available")) {
-            hostelss.style.display = "block";
+// landing.remove(); // Removes an element from the page
+
+const availabilityElement = document.getElementById("availabless");
+
+bookingButton.addEventListener("click", function() {
+    const isBooked = availabilityElement.classList.contains("booked");
+
+    if (isBooked === false) {
+        availabilityElement.classList.add("booked");
+        availabilityElement.textContent = "Booked";
+        bookingButton.textContent = "Cancel booking";
+    }
+    else {
+        availabilityElement.classList.remove("booked");
+        availabilityElement.textContent = "Available";
+        bookingButton.textContent = "Book hostel";
+    }
+});
+
+const callElements = document.querySelectorAll(".callme");
+
+callElements.forEach(function(element) {
+    console.log(element);
+    element.style.color = "red";
+    element.classList.toggle("booked");
+});
+
+const hostelCards = document.querySelectorAll(".hostel-card");
+
+const showAvailableButton = document.getElementById("show-btn");
+const showAllButton = document.getElementById("showAll");
+
+showAvailableButton.addEventListener("click", function() {
+    hostelCards.forEach(function(hostelCard) {
+        if (hostelCard.querySelector(".available")) {
+            hostelCard.style.display = "block";
         }
         else {
-            hostelss.style.display = "none";
+            hostelCard.style.display = "none";
         }
-    });
-})
-showAll.addEventListener("click", function(){
-    hostelss.forEach(function(hostel){
-        hostel.style.display = "block";
     });
 });
-   
 
-let searchInput = document.getElementById("searchHostel");
-let searchBtn = document.getElementById("searchBtn");
+showAllButton.addEventListener("click", function() {
+    hostelCards.forEach(function(hostelCard) {
+        hostelCard.style.display = "block";
+    });
+});
 
-searchInput.addEventListener("input", function(){
-    let searchTerm = searchInput.value.toLowerCase();
+const searchInput = document.getElementById("searchHostel");
 
-    hostelss.forEach(function(hostel){
-        let hostelName = hostel.querySelector("h3").textContent.toLowerCase();
-        if(searchTerm === "" || hostelName.includes(searchTerm)){
-            hostel.style.display = "block";
+searchInput.addEventListener("input", function() {
+    const searchTerm = searchInput.value.toLowerCase();
+
+    hostelCards.forEach(function(hostelCard) {
+        const hostelName = hostelCard.querySelector("h3").textContent.toLowerCase();
+
+        if (searchTerm === "" || hostelName.includes(searchTerm)) {
+            hostelCard.style.display = "block";
         }
-        else{
-            hostel.style.display = "none";
+        else {
+            hostelCard.style.display = "none";
         }
     });
-}) 
-
-
-
-
-
+});
